@@ -1,5 +1,7 @@
 import os
 import json
+import hashlib
+import math
 import torch
 import numpy as np
 from torch.utils.data import Dataset, DataLoader
@@ -8,7 +10,7 @@ from transformers import BertTokenizer
 from torch_geometric.data import Data, Batch
 
 class GraphMsmmDataset(Dataset):
-    def __init__(self, cfg: dict, data_list: list, tokenizer: BertTokenizer, split='train'):
+    def __init__(self, cfg: dict, data_list: list, tokenizer: BertTokenizer, split='train', seed=0):
         super(GraphMsmmDataset, self).__init__()
         self.cfg = cfg
         self.data_list = data_list
@@ -19,7 +21,11 @@ class GraphMsmmDataset(Dataset):
 
         graph_cfg = cfg.get('graph_input', {})
         self.features_root = graph_cfg.get('features_root', '')
-        self.k_knn = graph_cfg.get('k_knn', 5)
+        self.k_knn = int(graph_cfg.get('k_knn', 5))
+        self.graph_type = str(graph_cfg.get('graph_type', 'knn')).lower()
+        self.random_seed = int(graph_cfg.get('random_seed', seed))
+        if self.graph_type not in {'knn', 'random', 'spatial', 'full'}:
+            raise ValueError(f'Unsupported graph_type: {self.graph_type}')
         
         if not os.path.isdir(self.features_root):
              print(f"[Warning] Graph features root not found: {self.features_root}")
@@ -27,20 +33,48 @@ class GraphMsmmDataset(Dataset):
     def __len__(self):
         return len(self.data_list)
         
-    def _build_graph_data(self, node_features: torch.Tensor):
-
-        features_np = node_features.cpu().numpy()
-        num_nodes = len(features_np)
-        
+    def _build_graph_data(self, node_features: torch.Tensor, sample_id=''):
+        num_nodes = node_features.size(0)
         k_neighbors = min(self.k_knn, num_nodes - 1)
+
         if k_neighbors <= 0:
             edge_index = torch.tensor([[0], [0]], dtype=torch.long)
-        else:
+        elif self.graph_type == 'knn':
+            # Keep the original Feature-KNN implementation unchanged.
+            features_np = node_features.cpu().numpy()
             knn = NearestNeighbors(n_neighbors=k_neighbors + 1, algorithm='auto', n_jobs=1).fit(features_np)
             _, indices = knn.kneighbors(features_np)
             source_nodes = np.repeat(np.arange(num_nodes), k_neighbors)
             target_nodes = indices[:, 1:].flatten()
             edge_index = torch.tensor([source_nodes, target_nodes], dtype=torch.long)
+        else:
+            if self.graph_type == 'full':
+                neighbors = [np.delete(np.arange(num_nodes), i) for i in range(num_nodes)]
+            elif self.graph_type == 'spatial':
+                side = math.isqrt(num_nodes)
+                if side * side != num_nodes:
+                    raise ValueError(f'Spatial graph requires square patch grid; got {num_nodes} nodes')
+                coords = np.stack(np.divmod(np.arange(num_nodes), side), axis=1)
+                distances = np.sum((coords[:, None, :] - coords[None, :, :]) ** 2, axis=-1)
+                neighbors = []
+                for i in range(num_nodes):
+                    # Exclude self; tie-break by node index for reproducibility.
+                    order = np.lexsort((np.arange(num_nodes), distances[i]))
+                    neighbors.append(order[order != i][:k_neighbors])
+            else:  # random: independent, degree-matched random neighbors per image
+                seed_input = f'{self.random_seed}|{self.split}|{sample_id}'.encode('utf-8')
+                sample_seed = int.from_bytes(hashlib.blake2b(seed_input, digest_size=8).digest(), 'little')
+                rng = np.random.default_rng(sample_seed)
+                neighbors = []
+                for i in range(num_nodes):
+                    selected = rng.choice(num_nodes - 1, size=k_neighbors, replace=False)
+                    neighbors.append(selected + (selected >= i))
+
+            source_nodes = np.concatenate([
+                np.full(len(dst), i, dtype=np.int64) for i, dst in enumerate(neighbors)
+            ])
+            target_nodes = np.concatenate(neighbors).astype(np.int64, copy=False)
+            edge_index = torch.from_numpy(np.stack([source_nodes, target_nodes]))
 
         if self.split == 'train':
             noise = torch.randn_like(node_features) * 0.1 
@@ -83,12 +117,12 @@ class GraphMsmmDataset(Dataset):
 
         try:
             node_features = torch.load(feature_path, map_location='cpu')
-            graph_data, graph_data_aug = self._build_graph_data(node_features)
+            graph_data, graph_data_aug = self._build_graph_data(node_features, image_filename)
             result_dict['graph_data'] = graph_data
             result_dict['graph_data_aug'] = graph_data_aug
         except FileNotFoundError:
             dummy_feat = torch.zeros((16, 2048), dtype=torch.float)
-            graph_data, graph_data_aug = self._build_graph_data(dummy_feat)
+            graph_data, graph_data_aug = self._build_graph_data(dummy_feat, image_filename)
             result_dict['graph_data'] = graph_data
             result_dict['graph_data_aug'] = graph_data_aug
 
@@ -124,7 +158,9 @@ def build_graph_data_loader(split, _type, all_cfg, tokenizer, seed=0):
         if specific_root:
             cfg['graph_input']['features_root'] = specific_root
 
-    print(f"INFO: Loading Dataset [{_type}] in GRAPH mode. Root: {cfg['graph_input'].get('features_root')}")
+    print(f"INFO: Loading Dataset [{_type}] in GRAPH mode \
+           [graph_type={graph_cfg.get('graph_type', 'knn')}, k={graph_cfg.get('k_knn', 5)}]. \
+           Root: {cfg['graph_input'].get('features_root')}")
 
     cfg['bert_model'] = all_cfg['dataset']['bert_model']
     cfg['text_encode'] = all_cfg['dataset'][split].get('text_encode', {})
@@ -132,7 +168,7 @@ def build_graph_data_loader(split, _type, all_cfg, tokenizer, seed=0):
     with open(cfg["data_list"], mode='r', encoding='utf-8') as f:
         data_list = json.load(f)
 
-    dataset = GraphMsmmDataset(cfg, data_list, tokenizer, split=split)
+    dataset = GraphMsmmDataset(cfg, data_list, tokenizer, split=split, seed=seed)
     
     loader = DataLoader(
         dataset,
