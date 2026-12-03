@@ -150,10 +150,27 @@ def load_state(path, model, optimizer=None, key="state_dict"):
 def init():
     parser = argparse.ArgumentParser(description="run")
     parser.add_argument("--config", type=str, default=None)
+    parser.add_argument("--graph-strategy", choices=("feature_knn", "random_knn", "spatial_knn"), default=None)
+    parser.add_argument("--graph-k", type=int, default=None)
+    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--snapshot-dir", type=str, default=None)
+    parser.add_argument("--strict-graph-features", action="store_true")
 
     args = parser.parse_args()
 
     cfg = load_config(args.config)
+    if args.graph_strategy is not None:
+        cfg.setdefault('graph_input', {})['strategy'] = args.graph_strategy
+    if args.graph_k is not None:
+        if args.graph_k < 1:
+            parser.error("--graph-k must be >= 1")
+        cfg.setdefault('graph_input', {})['k_knn'] = args.graph_k
+    if args.seed is not None:
+        cfg['seed'] = args.seed
+    if args.snapshot_dir is not None:
+        cfg['snapshot_dir'] = args.snapshot_dir
+    if args.strict_graph_features:
+        cfg.setdefault('graph_input', {})['strict_features'] = True
 
     # set random seed
     seed = cfg['seed']
