@@ -40,17 +40,18 @@
 Change the actual configuration path in [config.py](./config.py) and [train.sh](./msmm/script/train.sh).
 ## Train
 
-Take our **tocmgl** for example:
+The training command is as follows:
 
 ```bash
 cd msmm/scripts/
-bash train.sh $config [$gpu]
+bash train.sh $config.yaml [$gpu]
 ```
 
-- `$config` denotes the config file, for example **config_AVA.yaml**
-- `$gpu` denotes the id of GPU
+- For example, the command "bash train.sh config_AVA.yaml 0" denotes training model by using GPU 0 on AVA.
 
 ## Test
+
+The testing command is as follows:
 
 ```bash
 cd msmm/scripts/
