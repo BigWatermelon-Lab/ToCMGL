@@ -3,37 +3,37 @@ import yaml
 DEFAULTS = {
     'dataset': {
         'batch_size': 8, 
-        'bert_model': '/root/autodl-tmp/ghh/bert_model',
-        'features_root': '/root/autodl-tmp/ghh/ToCMGL-main/features_grid/',
+        'bert_model': '/path/to/bert_model',
+        'features_root': '/path/to/ToCMGL-main/features_grid/',
         'train': {
             'TumEmo': {
-                'data_list': '/root/autodl-tmp/ghh/ToCMGL-main/split/sentiment/TumEmo/train.json',
-                'data_root': '/root/autodl-tmp/ghh/dataset/TumEmo',
+                'data_list': '/path/to/ToCMGL-exp/split/sentiment/TumEmo/train.json',
+                'data_root': '/path/to/dataset/TumEmo',
                 'n_sample': 15000
             },
             'Twitter': {
-                'data_list': '/root/autodl-tmp/ghh/ToCMGL-main/split/sentiment/Twitter/train.json',
-                'data_root': '/root/autodl-tmp/ghh/dataset/Twitter',
+                'data_list': '/path/to/ToCMGL-exp/split/sentiment/Twitter/train.json',
+                'data_root': '/path/to/dataset/Twitter',
                 'n_sample': 15000
             },
             'Yelp': {
-                'data_list': '/root/autodl-tmp/ghh/ToCMGL-main/split/sentiment/Yelp/train.json',
-                'data_root': '/root/autodl-tmp/ghh/dataset/Yelp',
+                'data_list': '/path/to/ToCMGL-exp/split/sentiment/Yelp/train.json',
+                'data_root': '/path/to/dataset/Yelp',
                 'n_sample': 15000
             },
             'PCCD': {
-                'data_list': '/root/autodl-tmp/ghh/ToCMGL-main/split/aesthetic/PCCD/train.json',
-                'data_root': '/root/autodl-tmp/ghh/dataset/PCCD/PCCD/images/full',
+                'data_list': '/path/to/ToCMGL-exp/split/aesthetic/PCCD/train.json',
+                'data_root': '/path/to/dataset/PCCD/PCCD/images/full',
                 'n_sample': 3388
             },
             'AVA': {
-                'data_list': '/root/autodl-tmp/ghh/ToCMGL-main/split/aesthetic/AVA/train.json',
-                'data_root': '/root/autodl-tmp/ghh/dataset/AVA/images4AVA/images',
+                'data_list': '/path/to/ToCMGL-exp/split/aesthetic/AVA/train.json',
+                'data_root': '/path/to/dataset/AVA/images4AVA/images',
                 'n_sample': 3388
             },
             'RPCD': {
-                'data_list': '/root/autodl-tmp/ghh/ToCMGL-main/split/aesthetic/RPCD/train.json',
-                'data_root': '/root/autodl-tmp/ghh/dataset/RPCD/RPCD',
+                'data_list': '/path/to/ToCMGL-exp/split/aesthetic/RPCD/train.json',
+                'data_root': '/path/to/dataset/RPCD/RPCD',
                 'n_sample': 3388
             },
             'text_encode': {
@@ -64,33 +64,33 @@ DEFAULTS = {
         },
         'val': {
             'TumEmo': {
-                'data_list': '/root/autodl-tmp/ghh/ToCMGL-main/split/sentiment/TumEmo/val.json',
-                'data_root': '/root/autodl-tmp/ghh/dataset/TumEmo',
+                'data_list': '/path/to/ToCMGL-exp/split/sentiment/TumEmo/val.json',
+                'data_root': '/path/to/dataset/TumEmo',
                 'n_sample': 15000
             },
             'Twitter': {
-                'data_list': '/root/autodl-tmp/ghh/ToCMGL-main/split/sentiment/Twitter/val.json',
-                'data_root': '/root/autodl-tmp/ghh/dataset/Twitter',
+                'data_list': '/path/to/ToCMGL-exp/split/sentiment/Twitter/val.json',
+                'data_root': '/path/to/dataset/Twitter',
                 'n_sample': 15000
             },
             'Yelp': {
-                'data_list': '/root/autodl-tmp/ghh/ToCMGL-main/split/sentiment/Yelp/val.json',
-                'data_root': '/root/autodl-tmp/ghh/dataset/Yelp',
+                'data_list': '/path/to/ToCMGL-exp/split/sentiment/Yelp/val.json',
+                'data_root': '/path/to/dataset/Yelp',
                 'n_sample': 15000
             },
             'PCCD': {
-                'data_list': '/root/autodl-tmp/ghh/ToCMGL-main/split/aesthetic/PCCD/val.json',
-                'data_root': '/root/autodl-tmp/ghh/dataset/PCCD/PCCD/images/full',
+                'data_list': '/path/to/ToCMGL-exp/split/aesthetic/PCCD/val.json',
+                'data_root': '/path/to/dataset/PCCD/PCCD/images/full',
                 'n_sample': 3388
             },
             'AVA': {
-                'data_list': '/root/autodl-tmp/ghh/ToCMGL-main/split/aesthetic/AVA/val.json',
-                'data_root': '/root/autodl-tmp/ghh/dataset/AVA/images4AVA/images',
+                'data_list': '/path/to/ToCMGL-exp/split/aesthetic/AVA/val.json',
+                'data_root': '/path/to/dataset/AVA/images4AVA/images',
                 'n_sample': 3388
             },
             'RPCD': {
-                'data_list': '/root/autodl-tmp/ghh/ToCMGL-main/split/aesthetic/RPCD/val.json',
-                'data_root': '/root/autodl-tmp/ghh/dataset/RPCD/RPCD',
+                'data_list': '/path/to/ToCMGL-exp/split/aesthetic/RPCD/val.json',
+                'data_root': '/path/to/dataset/RPCD/RPCD',
                 'n_sample': 3388
             },
             'text_encode': {
@@ -177,12 +177,12 @@ DEFAULTS = {
         },
 
         'dataset_roots': {
-            'RPCD': '/root/autodl-tmp/ghh/ToCMGL-main/features_grid/RPCD_4x4',
-            'AVA': '/root/autodl-tmp/ghh/ToCMGL-main/features_grid/AVA_4x4',
-            'PCCD': '/root/autodl-tmp/ghh/ToCMGL-main/features_grid/PCCD_4x4',
-            'TumEmo': '/root/autodl-tmp/ghh/ToCMGL-main/features_grid/TumEmo_4x4', 
-            'Twitter': '/root/autodl-tmp/ghh/ToCMGL-main/features_grid/Twitter_4x4',
-            'Yelp': '/root/autodl-tmp/ghh/ToCMGL-main/features_grid/Yelp_4x4'
+            'RPCD': '/path/to/ToCMGL-main/features_grid/RPCD_4x4',
+            'AVA': '/path/to/ToCMGL-main/features_grid/AVA_4x4',
+            'PCCD': '/path/to/ToCMGL-main/features_grid/PCCD_4x4',
+            'TumEmo': '/path/to/ToCMGL-main/features_grid/TumEmo_4x4', 
+            'Twitter': '/path/to/ToCMGL-main/features_grid/Twitter_4x4',
+            'Yelp': '/path/to/ToCMGL-main/features_grid/Yelp_4x4'
         },
 
         'domains': {}
