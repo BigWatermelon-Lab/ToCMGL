@@ -5,10 +5,9 @@
 ## Table of Contents
 - [Introduction](#introduction)
 - [Requirements](#requirements)
-- [Getting Started](#getting-started)
-  - [Data Prepare](#data-prepare)
-  - [Train](#train)
-  - [Test](#test)
+- [Data Prepare](#data-prepare)
+- [Train](#train)
+- [Test](#test)
 
 ## Introduction
 <p align="center">
