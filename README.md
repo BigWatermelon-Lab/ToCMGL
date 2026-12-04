@@ -39,4 +39,21 @@
     3. [Yelp](https://github.com/PreferredAI/vista-net)
 ## Train
 
+Take our **tocmgl** for example:
+
+```bash
+cd msmm/scripts/
+bash train.sh $config [$gpu]
+```
+
+- `$config` denotes the config file, for example **config_AVA.yaml**
+- `$gpu` denotes the id of GPU
+
 ## Test
+
+```bash
+cd msmm/scripts/
+bash test.sh $ckpt [$gpu]
+```
+
+- `$ckpt` denotes the checkpoint directory, for example **checkpoints_AVA**
