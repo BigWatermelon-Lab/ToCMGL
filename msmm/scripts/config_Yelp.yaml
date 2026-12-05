@@ -1,6 +1,5 @@
-# 61.20
 dataset:
-  batch_size: 8 # origin set to 8
+  batch_size: 8 
   types:
     - TumEmo
     - Twitter
@@ -28,7 +27,7 @@ criterion:
   
 graph_input:
   graph_lr: 0.001
-  k_knn: 16
+  k_knn: 12
   domains:
     TumEmo:
       use: false  
