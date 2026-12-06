@@ -38,6 +38,9 @@
     3. [Yelp](https://github.com/PreferredAI/vista-net)
 
 Change the actual configuration path in [config.py](./config.py) and [train.sh](./msmm/script/train.sh).
+
+We use ImageNet-pretrained [ResNet-50](https://download.pytorch.org/models/resnet50-0676ba61.pth) and [BERT-base-uncased](https://huggingface.co/google-bert/bert-base-uncased) as the visual and textual backbones, respectively. 
+
 ## Train
 
 The training command is as follows:
