@@ -5,8 +5,8 @@ from torchvision import models
 from PIL import Image
 from tqdm import tqdm
 
-DATASET_ROOT = '/root/autodl-tmp/ghh/dataset/PCCD_PGPA_strict_to_AVA_beta005' 
-OUTPUT_DIR_BASE = '/root/autodl-tmp/ghh/ToCMGL-main/features_grid' 
+DATASET_ROOT = '/path/to/dataset/PCCD' 
+OUTPUT_DIR_BASE = '/path/to/ToCMGL-main/features_grid' 
 GRID_SIZE = 4
 OUTPUT_DIR = os.path.join(OUTPUT_DIR_BASE, f'PCCD_{GRID_SIZE}x{GRID_SIZE}_pgpa')
 
