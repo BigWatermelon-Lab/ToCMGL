@@ -8,9 +8,9 @@ from tqdm import tqdm
 
 GRID_SIZE = 4
 
-DATASET_ROOT = '/root/autodl-tmp/ghh/dataset/AVA/images4AVA/images'
+DATASET_ROOT = '/path/to/dataset/AVA/images4AVA/images'
 
-OUTPUT_DIR_BASE = '/root/autodl-tmp/ghh/M2CAN-main/features_grid' 
+OUTPUT_DIR_BASE = '/path/to/ToCMGL-main/features_grid' 
 
 OUTPUT_DIR = os.path.join(OUTPUT_DIR_BASE, f'AVA_{GRID_SIZE}x{GRID_SIZE}')
 
