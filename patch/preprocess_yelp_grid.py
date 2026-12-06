@@ -6,8 +6,8 @@ from PIL import Image
 from tqdm import tqdm
 
 GRID_SIZE = 4
-DATASET_ROOT = '/root/autodl-tmp/ghh/dataset/Yelp/photos'  
-OUTPUT_DIR_BASE = '/root/autodl-tmp/ghh/ToCMGL-main/features_grid' 
+DATASET_ROOT = '/path/to/dataset/Yelp/photos'  
+OUTPUT_DIR_BASE = '/path/to/ToCMGL-main/features_grid' 
 OUTPUT_DIR = os.path.join(OUTPUT_DIR_BASE, f'Yelp_{GRID_SIZE}x{GRID_SIZE}')
 
 RESIZE_DIM = 224 
