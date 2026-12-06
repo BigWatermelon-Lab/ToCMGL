@@ -6,10 +6,9 @@ from torchvision import models
 from PIL import Image
 from tqdm import tqdm
 
-# --- 1. 配置参数 ---
 GRID_SIZE = 4  # 4x4 = 16 patches
-DATASET_ROOT = '/root/autodl-tmp/ghh/dataset/TumEmo/all_data'
-OUTPUT_DIR_BASE = '/root/autodl-tmp/ghh/ToCMGL-main/features_grid' 
+DATASET_ROOT = '/path/to/dataset/TumEmo/all_data'
+OUTPUT_DIR_BASE = '/path/to/ToCMGL-main/features_grid' 
 OUTPUT_DIR = os.path.join(OUTPUT_DIR_BASE, f'TumEmo_{GRID_SIZE}x{GRID_SIZE}')
 
 RESIZE_DIM = 224 
@@ -17,7 +16,6 @@ BATCH_SIZE = 64
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Device: {DEVICE}")
 
-# --- 2. 模型与预处理 ---
 def get_feature_extractor():
     model = models.resnet50(pretrained=True)
     model = torch.nn.Sequential(*list(model.children())[:-2])
@@ -32,7 +30,6 @@ def get_transform(resize_dim):
         transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
     ])
 
-# --- 3. 获取所有图片路径 (针对 TumEmo 的扁平结构) ---
 def get_image_paths(dataset_root):
     print(f"Scanning images in: {dataset_root}")
     image_paths =[]
@@ -41,7 +38,6 @@ def get_image_paths(dataset_root):
     print(f"Found {len(image_paths)} images in TumEmo.")
     return image_paths
 
-# --- 4. 切图逻辑 ---
 def split_image_into_grid(image: Image.Image, grid_size: int):
     w, h = image.size
     patch_w = w // grid_size
@@ -56,7 +52,6 @@ def split_image_into_grid(image: Image.Image, grid_size: int):
             
     return patches
 
-# --- 5. 主函数 ---
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     print(f"All TumEmo feature files will be saved in {OUTPUT_DIR}")
@@ -75,13 +70,10 @@ def main():
 
     for image_path in tqdm(image_paths, desc="Extracting TumEmo features"):
         try:
-            # 提取纯净 ID (例如: 11.jpg -> 11)
-            # 完美匹配 json 中的 "image": ["11"]
             file_id = os.path.splitext(os.path.basename(image_path))[0]
             output_filename = f"{file_id}_nodes.pt"
             output_path = os.path.join(OUTPUT_DIR, output_filename)
-            
-            # 断点续传
+
             if os.path.exists(output_path):
                 success_count += 1
                 continue
@@ -110,7 +102,6 @@ def main():
             fail_count += 1
             continue
 
-    print(f"\nPreprocessing for TumEmo complete!")
     print(f"Success: {success_count} | Failed/Skipped: {fail_count}")
     print(f"Features saved in: {OUTPUT_DIR}")
 
