@@ -43,6 +43,12 @@ We use ImageNet-pretrained [ResNet-50](https://download.pytorch.org/models/resne
 
 ## Train
 
+Before training, please run the corresponding scripts to extract patch features:
+
+```bash
+python patch/preprocess_xxx_grid.py
+```
+
 The training command is as follows:
 
 ```bash
