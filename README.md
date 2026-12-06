@@ -34,7 +34,7 @@
     3. [PCCD](https://github.com/ivclab/DeepPhotoCritic-ICCV17)
 2. sentiment
     1. [TumEmo](https://github.com/YangXiaocui1215/MVAN)
-    2. [T4SA](http://www.t4sa.it/)
+    2. [Twitter(T4SA)](http://www.t4sa.it/)
     3. [Yelp](https://github.com/PreferredAI/vista-net)
 
 Change the actual configuration path in [config.py](./config.py) and [train.sh](./msmm/script/train.sh).
