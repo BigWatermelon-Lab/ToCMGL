@@ -7,8 +7,8 @@ from PIL import Image
 from tqdm import tqdm
 
 GRID_SIZE = 4  # 4x4 = 16 Patch
-DATASET_ROOT = '/root/autodl-tmp/ghh/dataset/Twitter/data' 
-OUTPUT_DIR_BASE = '/root/autodl-tmp/ghh/ToCMGL-main/features_grid' 
+DATASET_ROOT = '/path/to/dataset/Twitter/data' 
+OUTPUT_DIR_BASE = '/path/to/ToCMGL-main/features_grid' 
 OUTPUT_DIR = os.path.join(OUTPUT_DIR_BASE, f'Twitter_{GRID_SIZE}x{GRID_SIZE}')
 
 RESIZE_DIM = 224 
@@ -74,7 +74,6 @@ def main():
         print("No images found.")
         return
 
-    # 错误日志
     error_log = []
 
     for image_path in tqdm(image_paths, desc="Extracting Twitter Features"):
@@ -107,7 +106,6 @@ def main():
                 
                 node_features = features.cpu()
 
-            # 验证维度
             expected_shape = (GRID_SIZE * GRID_SIZE, 2048)
             if node_features.shape != expected_shape:
                 print(f"[Warn] Shape mismatch for {file_id}: {node_features.shape}")
