@@ -8,9 +8,9 @@ from tqdm import tqdm
 
 GRID_SIZE = 4
 
-DATASET_ROOT_BASE = '/root/autodl-tmp/ghh/dataset/RPCD/RPCD'
+DATASET_ROOT_BASE = '/path/to/dataset/RPCD/RPCD'
 
-OUTPUT_DIR_BASE = '/root/autodl-tmp/ghh/ToCMGL-main/features_grid' 
+OUTPUT_DIR_BASE = '/path/to/ToCMGL-main/features_grid' 
 OUTPUT_DIR = os.path.join(OUTPUT_DIR_BASE, f'RPCD_{GRID_SIZE}x{GRID_SIZE}')
 
 RESIZE_DIM = 224 
